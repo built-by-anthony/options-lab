@@ -1,0 +1,22 @@
+resources:
+  jobs:
+    snapshot:
+      name: snapshot
+
+      schedule:
+        quartz_cron_expression: "0 30 9,12,15 ? * MON-FRI"
+        timezone_id: America/New_York
+
+      tasks:
+        - task_key: snapshot
+          python_wheel_task:
+            package_name: options_lab
+            entry_point: main
+          environment_key: deafult
+      
+      environments:
+        - environment_key: deafult
+          spec:
+            environment_version: "5"
+            dependencies:
+              - ../dist/*.whl
