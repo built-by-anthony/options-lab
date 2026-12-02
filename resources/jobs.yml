@@ -12,10 +12,10 @@ resources:
           python_wheel_task:
             package_name: options_lab
             entry_point: main
-          environment_key: deafult
+          environment_key: default 
       
       environments:
-        - environment_key: deafult
+        - environment_key: default
           spec:
             environment_version: "5"
             dependencies:
