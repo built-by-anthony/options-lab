@@ -5,6 +5,7 @@ authors = [{ name = "anthony@builtbyanthony.dev" }]
 requires-python = "==3.12.*"
 dependencies = [
     "pyarrow",
+    "yfinance>=1.2.0",
 ]
 
 [dependency-groups]
