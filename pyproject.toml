@@ -24,6 +24,7 @@ dev = [
 
 [project.scripts]
 main = "options_lab.main:main"
+transform = "options_lab.transform:main"
 
 [build-system]
 requires = ["hatchling"]
