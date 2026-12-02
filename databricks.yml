@@ -36,11 +36,14 @@ targets:
     mode: production
     workspace:
       host: https://dbc-21474648-f078.cloud.databricks.com?w=7474647862181902
-      # We explicitly deploy to /Workspace/Users/anthony@builtbyanthony.dev to make sure we only have a single copy.
-      root_path: /Workspace/Users/anthony@builtbyanthony.dev/.bundle/${bundle.name}/${bundle.target}
+      # Deployed by the CI service principal (options-lab-ci) so there's a single prod copy.
+      root_path: /Workspace/Users/dfba92be-4b6d-438d-b1e8-2f8ab57ca3cc/.bundle/${bundle.name}/${bundle.target}
     variables:
       catalog: options_lab
       schema: prod
     permissions:
       - user_name: anthony@builtbyanthony.dev
         level: CAN_MANAGE
+      - service_principal_name: dfba92be-4b6d-438d-b1e8-2f8ab57ca3cc
+        level: CAN_MANAGE
+
