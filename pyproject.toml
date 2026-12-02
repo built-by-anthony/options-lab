@@ -30,6 +30,7 @@ build-backend = "hatchling.build"
 
 [tool.ruff]
 line-length = 120
+builtins = ["spark"]
 
 [tool.databricks.environment]
 environment_version = "5"
