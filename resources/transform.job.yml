@@ -3,6 +3,9 @@ resources:
   jobs:
     transform:
       name: transform
+      trigger:
+        file_arrival:
+          url: /Volumes/options_lab/raw/landing/
       email_notifications:
         on_success:
           - anthony@builtbyanthony.dev
