@@ -28,7 +28,9 @@ jobs:
         needs: gate
         if: needs.gate.outputs.run == 'true'
         runs-on: ubuntu-latest
+        timeout-minutes: 15
         env:
+            PYTHONUNBUFFERED: "1"
             DATABRICKS_HOST: ${{ secrets.DATABRICKS_HOST }}
             DATABRICKS_CLIENT_ID: ${{ secrets.DATABRICKS_CLIENT_ID }}
             DATABRICKS_CLIENT_SECRET: ${{ secrets.DATABRICKS_CLIENT_SECRET }}
