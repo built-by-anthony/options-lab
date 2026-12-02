@@ -18,6 +18,8 @@ variables:
     description: The catalog to use
   schema:
     description: The schema to use
+  bronze_table:
+    description: Bronze table the transform loads snapshots into
 
 targets:
   dev:
@@ -32,6 +34,7 @@ targets:
     variables:
       catalog: options_lab
       schema: dev
+      bronze_table: options_lab.bronze.option_chain_snapshots_dev
   prod:
     mode: production
     workspace:
@@ -41,6 +44,7 @@ targets:
     variables:
       catalog: options_lab
       schema: prod
+      bronze_table: options_lab.bronze.option_chain_snapshots
     permissions:
       - user_name: anthony@builtbyanthony.dev
         level: CAN_MANAGE

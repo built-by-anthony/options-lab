@@ -1,0 +1,19 @@
+
+resources:
+  jobs:
+    transform:
+      name: transform
+      tasks:
+        - task_key: bronze_load
+          python_wheel_task:
+            package_name: options_lab
+            entry_point: transform
+            parameters:
+              - ${var.bronze_table}
+          environment_key: default
+      environments:
+        - environment_key: default
+          spec:
+            environment_version: "5"
+            dependencies:
+              - ../dist/*.whl
