@@ -1,0 +1,42 @@
+name: snapshot
+
+on:
+    schedule: 
+        - cron: "30 13,14,16,17,19,20 * * 1-5"
+    workflow_dispatch:
+
+concurrency:
+    group: snapshot
+    cancel-in-progress: false
+
+jobs:
+    gate:
+        runs-on: ubuntu-latest
+        outputs:
+            run: ${{ steps.check.outputs.run }}
+        steps:
+            - id: check
+              run: |
+                hour=$(TZ=America/New_York date +%H)
+                if [ "${{ github.event_name }}" = "workflow_dispatch" ] || [[ " 09 12 15 " == *" $hour "* ]]; then
+                    echo "run=true" >> "$GITHUB_OUTPUT"
+                else
+                    echo "Skipping: ${hour}h in New York"
+                fi
+    
+    snapshot:
+        needs: gate
+        if: needs.gate.outputs.run == 'true'
+        runs-on: ubuntu-latest
+        env:
+            DATABRICKS_HOST: ${{ secrets.DATABRICKS_HOST }}
+            DATABRICKS_CLIENT_ID: ${{ secrets.DATABRICKS_CLIENT_ID }}
+            DATABRICKS_CLIENT_SECRET: ${{ secrets.DATABRICKS_CLIENT_SECRET }}
+        steps:
+            - uses: actions/checkout@v4
+            - uses: astral-sh/setup-uv@v6
+            - uses: databricks/setup-cli@main
+
+            - run: uv sync --no-default-groups
+            - run: uv run --no-sync main landing
+            - run: databricks fs cp -r landing dbfs:/Volumes/options_lab/raw/landing
