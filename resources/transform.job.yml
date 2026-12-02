@@ -3,6 +3,11 @@ resources:
   jobs:
     transform:
       name: transform
+      email_notifications:
+        on_success:
+          - anthony@builtbyanthony.dev
+        on_failure:
+          - anthony@builtbyanthony.dev
       tasks:
         - task_key: bronze_load
           python_wheel_task:
