@@ -1,0 +1,26 @@
+name: yahoo-check
+
+on:
+    pull_request
+
+jobs:
+    check:
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/setup-python@v5
+              with:
+                python-version: "3.12"
+            - run: pip install yfinance
+            - run: |
+                python - <<'EOF'
+                import yfinance as yf
+                for symbol in ["SPY", "QQQ", "TLT"]:
+                    try:
+                        t = yf.Ticker(symbol)
+                        expiries = t.options
+                        chain = t.option_chain(expiries[0])
+                        print(f"{symbol}: {len(expiries)} expiries | nearest {expiries[0]} | "
+                                f"{len(chain.calls)} calls, {len(chain.puts)} puts")
+                    except Exception as e:
+                        print(f"{symbol}: FAILED -> {type(e).__name__}: {e}")
+                EOF
