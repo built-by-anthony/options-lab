@@ -625,23 +625,39 @@ wheels = [
 name = "options-lab"
 version = "0.0.1"
 source = { editable = "." }
+dependencies = [
+    { name = "pyarrow" },
+]
 
 [package.dev-dependencies]
 dev = [
     { name = "databricks-connect" },
     { name = "databricks-dlt" },
     { name = "ipykernel" },
+    { name = "pyarrow" },
+    { name = "pytest" },
+    { name = "ruff" },
+]
+test = [
+    { name = "pyarrow" },
     { name = "pytest" },
     { name = "ruff" },
 ]
 
 [package.metadata]
+requires-dist = [{ name = "pyarrow" }]
 
 [package.metadata.requires-dev]
 dev = [
     { name = "databricks-connect", specifier = "~=18.2.0" },
     { name = "databricks-dlt" },
     { name = "ipykernel" },
+    { name = "pyarrow" },
+    { name = "pytest" },
+    { name = "ruff" },
+]
+test = [
+    { name = "pyarrow" },
     { name = "pytest" },
     { name = "ruff" },
 ]
